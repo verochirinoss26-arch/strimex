@@ -74,12 +74,39 @@ function parametro(nombre) {
   return new URLSearchParams(location.search).get(nombre);
 }
 
-/** Filas con flechas para mover el carrusel. */
+/**
+ * Filas de portadas: no se deslizan con el dedo; las flechas pasan de grupo en grupo
+ * y «Ver todo» abre la fila completa en rejilla («Ver menos» la vuelve a cerrar).
+ */
 function activarFlechas(raiz = document) {
   raiz.querySelectorAll(".carrusel-caja").forEach(c => {
     const pista = c.querySelector(".carrusel");
-    c.querySelectorAll(".flecha").forEach(f => f.addEventListener("click", () => {
-      pista.scrollBy({ left: (f.classList.contains("der") ? 1 : -1) * pista.clientWidth * 0.8, behavior: "smooth" });
-    }));
+    const izq = c.querySelector(".flecha.izq");
+    const der = c.querySelector(".flecha.der");
+    const seccion = c.closest("section");
+    const verTodo = seccion?.querySelector(".ver-todo");
+    const revisar = () => {
+      const sobra = pista.scrollWidth - pista.clientWidth;
+      const abierta = seccion?.classList.contains("abierta");
+      izq.disabled = pista.scrollLeft <= 2;
+      der.disabled = pista.scrollLeft >= sobra - 2;
+      c.classList.toggle("sin-flechas", abierta || sobra <= 2);
+      if (verTodo) verTodo.hidden = !abierta && sobra <= 2;
+    };
+    const paso = () => pista.clientWidth + parseFloat(getComputedStyle(pista).columnGap || 0);
+    izq.addEventListener("click", () => pista.scrollBy({ left: -paso(), behavior: "smooth" }));
+    der.addEventListener("click", () => pista.scrollBy({ left: paso(), behavior: "smooth" }));
+    pista.addEventListener("scroll", revisar, { passive: true });
+    verTodo?.addEventListener("click", () => {
+      const abrir = !seccion.classList.contains("abierta");
+      seccion.classList.toggle("abierta", abrir);
+      pista.scrollLeft = 0;
+      verTodo.innerHTML = abrir ? `Ver menos ${icono("arriba")}` : `Ver todo ${icono("der")}`;
+      if (!abrir) seccion.scrollIntoView({ behavior: "smooth", block: "start" });
+      vigilarPortadas(pista);
+      revisar();
+    });
+    new ResizeObserver(revisar).observe(pista);
+    revisar();
   });
 }

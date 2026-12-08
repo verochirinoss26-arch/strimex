@@ -10,11 +10,14 @@
   function pintarFilas(d, filas) {
     zonaFilas.innerHTML = filas.filter(f => f.peliculas.length).map((f, i) => `
       <section id="${f.id}" class="aparece" style="animation-delay:${i * 0.06}s">
-        <h2 class="titulo-seccion" style="--c:${COLORES_ACENTO[i % COLORES_ACENTO.length]}">${escapar(f.titulo)}<small>${escapar(f.detalle)}</small></h2>
+        <div class="cabeza-fila">
+          <h2 class="titulo-seccion" style="--c:${COLORES_ACENTO[i % COLORES_ACENTO.length]}">${escapar(f.titulo)}<small>${escapar(f.detalle)}</small></h2>
+          <button type="button" class="ver-todo">Ver todo ${icono("der")}</button>
+        </div>
         <div class="carrusel-caja">
-          <button class="flecha izq" aria-label="Anterior">‹</button>
+          <button type="button" class="flecha izq" aria-label="Anteriores">${icono("izq")}</button>
           <div class="carrusel">${f.peliculas.map(x => tarjeta(x, { vistas: d.vistas, conMatch: f.id === "para-ti" })).join("")}</div>
-          <button class="flecha der" aria-label="Siguiente">›</button>
+          <button type="button" class="flecha der" aria-label="Siguientes">${icono("der")}</button>
         </div>
       </section>`).join("");
     activarFlechas();
