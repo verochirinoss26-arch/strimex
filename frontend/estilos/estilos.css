@@ -787,7 +787,7 @@ a { color: var(--c1); }
 .barra-prueba.ganadora > span:first-child { font-weight: 800; }
 .vivo-arriba { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0 4px; }
 .vivo-arriba .entrada { width: auto; min-width: 190px; }
-.vivo-arriba .btn { white-space: nowrap; }
+.vivo-arriba .btn { white-space: nowrap; width: auto; min-width: 200px; padding-inline: 20px; }
 .fila-escondidas { display: flex; gap: 10px; flex-wrap: wrap; }
 .fila-escondidas .portadita { width: 100px; }
 .fila-top { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }

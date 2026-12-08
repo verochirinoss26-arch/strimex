@@ -96,7 +96,7 @@
       const puestos = d.top.filter(x => x.encontrada).map(x => x.puesto);
       const r = document.getElementById("resultado-vivo");
       r.hidden = false;
-      r.textContent = d.encontradas
+      r.innerHTML = d.encontradas
         ? `${icono("bien")} Encontró ${d.encontradas} de 3 favoritos escondidos entre sus ${d.top.length} recomendaciones (puesto${puestos.length > 1 ? "s" : ""} ${puestos.join(", ")}). Aprendió en ${d.segundos} s.`
         : `${icono("pregunta")} Esta vez no encontró ninguno de los 3 entre sus ${d.top.length} recomendaciones. Prueba otra vez con otros 3.`;
       document.getElementById("otra-vez").hidden = false;
