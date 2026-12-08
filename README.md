@@ -2,7 +2,7 @@
 
 Recomendador de películas y series. Cada perfil recibe sugerencias según lo que vio, las estrellas que puso, sus comentarios y los géneros que eligió. El recomendador se llama **Arbolito** y junta varias ideas: gente con gustos parecidos, géneros favoritos, un árbol de decisión y factorización de matrices.
 
-**Página en línea:** _(se agrega al publicar)_
+**Página en línea:** https://strimex.onrender.com (la primera visita puede tardar un minuto en despertar)
 
 Cuenta para probar: usuario `lucia2026`, contraseña `Rosa2026!`
 
