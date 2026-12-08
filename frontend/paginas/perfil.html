@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil · Strimex</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23e75a9b'/><text x='50' y='74' font-size='68' font-family='Segoe Script,cursive' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="stylesheet" href="/estilos/estilos.css">
+</head>
+<body>
+  <header class="menu"><div class="contenedor"><a class="logo-mini" href="perfiles.html">Strimex</a></div></header>
+  <main class="contenedor">
+    <form class="formulario formulario-perfil panel aparece" id="formulario" novalidate>
+      <div class="portada-perfil" id="portada">
+        <div class="botones-fondo">
+          <label class="boton-foto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg> Cambiar fondo<input type="file" id="archivo-fondo" accept="image/jpeg,image/png,image/webp"></label>
+          <button type="button" class="boton-foto" id="editar-fondo" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg> Editar fondo</button>
+          <button type="button" class="boton-foto" id="quitar-fondo" hidden>Quitar fondo</button>
+        </div>
+      </div>
+      <div class="cabecera-perfil">
+        <div class="foto-perfil" id="vista-foto">
+          <span id="vista-avatar">🌷</span>
+          <label class="cambiar-foto">Cambiar foto<input type="file" id="archivo-foto" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <div class="cabecera-textos">
+          <h1 id="titulo">Crear perfil</h1>
+          <p class="sub">Sube tu foto y un fondo, o usa un dibujito. Al subirla puedes moverla, acercarla y girarla. JPG, PNG o WEBP de hasta 3 MB.</p>
+          <div class="enlaces-foto">
+            <button type="button" class="enlace-quitar" id="editar-foto" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg> Editar foto</button>
+            <button type="button" class="enlace-quitar" id="quitar-foto" hidden>Quitar foto y usar dibujito</button>
+          </div>
+        </div>
+      </div>
+      <div class="campos">
+        <div class="campo ancho">
+          <label for="nombre">Nombre del perfil <span class="marca obligatorio">OBLIGATORIO</span><span class="marca tipo">LETRAS Y NÚMEROS</span></label>
+          <input class="entrada" id="nombre" name="nombre" required maxlength="15" data-min="2" data-solo="perfil"
+                 data-regla="^[A-Za-z0-9ÁÉÍÓÚáéíóúÑñ]{2,15}$" data-mensaje="De 2 a 15 letras o números, sin espacios." placeholder="Ejemplo: Sofi">
+          <div class="ayuda"><span>2 a 15, no se repite en tu cuenta.</span><span class="contador"></span></div>
+        </div>
+        <div class="campo ancho">
+          <label>Dibujito <span class="marca opcional">SI NO SUBES FOTO</span></label>
+          <div class="avatares" id="avatares"></div>
+        </div>
+        <div class="campo ancho">
+          <label>Color <span class="marca opcional">ELIGE 1</span></label>
+          <div class="colores" id="colores"></div>
+        </div>
+        <div class="campo">
+          <label for="infantil">¿Perfil infantil? <span class="marca opcional">OPCIONAL</span></label>
+          <select class="entrada" id="infantil"><option value="no">No</option><option value="si">Sí, solo apto para todos</option></select>
+          <div class="ayuda"><span>Oculta títulos +13, +14, +16 y +18.</span></div>
+        </div>
+        <div class="campo">
+          <label for="idioma">Idioma del audio <span class="marca opcional">OPCIONAL</span></label>
+          <select class="entrada" id="idioma"><option>Español</option><option>Inglés</option><option>Japonés</option></select>
+          <div class="ayuda"><span>El que prefieres.</span></div>
+        </div>
+        <div class="campo ancho">
+          <label>¿Qué te gusta? <span class="marca obligatorio">ELIGE 3 A 6</span></label>
+          <div class="chips" id="gustos"></div>
+          <div class="ayuda"><span id="cuenta-gustos">Elegiste 0. Elige de 3 a 6.</span></div>
+        </div>
+      </div>
+      <div class="fila-botones">
+        <a class="btn btn-2" href="perfiles.html" id="cancelar">Cancelar</a>
+        <button class="btn btn-1" type="submit" id="guardar">Guardar perfil</button>
+      </div>
+    </form>
+  </main>
+  <script src="/scripts/iconos.js"></script>
+  <script src="/scripts/sonido.js"></script>
+  <script src="/scripts/avisos.js"></script>
+  <script src="/scripts/api.js"></script>
+  <script src="/scripts/comun.js"></script>
+  <script src="/scripts/campos.js"></script>
+  <script src="/scripts/editor-foto.js"></script>
+  <script src="/scripts/perfil.js"></script>
+</body>
+</html>

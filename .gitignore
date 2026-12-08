@@ -1,0 +1,3 @@
+frontend/subidas/*
+!frontend/subidas/.gitkeep
+*.class

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta · Strimex</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23e75a9b'/><text x='50' y='74' font-size='68' font-family='Segoe Script,cursive' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="stylesheet" href="/estilos/estilos.css">
+</head>
+<body class="pagina-acceso">
+  <header class="menu"><div class="contenedor"><a class="logo-mini" href="ingresar.html">Strimex</a></div></header>
+  <main class="contenedor">
+    <form class="formulario panel acento aparece" id="formulario" novalidate>
+      <h1>Crear cuenta</h1>
+      <p class="sub">Solo necesitas un usuario y una contraseña.</p>
+      <div class="campos">
+        <div class="campo ancho">
+          <label for="usuario">Usuario <span class="marca obligatorio">OBLIGATORIO</span><span class="marca tipo">LETRAS Y NÚMEROS</span></label>
+          <input class="entrada" id="usuario" name="usuario" required maxlength="20" data-min="4" data-solo="alfanum" data-unico="usuario"
+                 data-regla="^[A-Za-z0-9]{4,20}$" data-mensaje="De 4 a 20 letras o números." data-texto-repetido="Ese usuario ya existe. Prueba agregando números." placeholder="Ejemplo: sofi2026" autocomplete="username">
+          <div class="ayuda"><span>4 a 20, sin espacios. No se repite.</span><span class="contador"></span></div>
+        </div>
+        <div class="campo">
+          <label for="clave">Contraseña <span class="marca obligatorio">OBLIGATORIO</span></label>
+          <div class="clave-caja">
+            <input class="entrada" id="clave" name="clave" type="password" required maxlength="20" data-min="8" data-solo="clave"
+                   data-regla="^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,20}$" data-mensaje="8 a 20, con letra, número y símbolo." placeholder="Ejemplo: Flor2026!" autocomplete="new-password">
+            <button type="button" class="ver-clave" aria-label="Ver contraseña"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="ayuda"><span>8 a 20, con letra, número y símbolo.</span><span class="contador"></span></div>
+          <ul class="reglas-clave" aria-live="polite">
+            <li><b>○</b> 8 a 20 caracteres</li><li><b>○</b> Una letra</li>
+            <li><b>○</b> Un número</li><li><b>○</b> Un símbolo (! @ # . _ -)</li>
+          </ul>
+        </div>
+        <div class="campo">
+          <label for="clave2">Repite la contraseña <span class="marca obligatorio">OBLIGATORIO</span></label>
+          <div class="clave-caja">
+            <input class="entrada" id="clave2" name="clave2" type="password" required maxlength="20" data-min="8" data-solo="clave"
+                   data-mensaje="Escríbela igual que arriba." placeholder="La misma de arriba" autocomplete="new-password">
+            <button type="button" class="ver-clave" aria-label="Ver contraseña"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="ayuda"><span>Para estar seguras de que no hay error.</span><span class="contador"></span></div>
+        </div>
+      </div>
+      <div class="fila-botones">
+        <a class="btn btn-2" href="ingresar.html">Ya tengo cuenta</a>
+        <button class="btn btn-1" type="submit" id="enviar">Crear cuenta</button>
+      </div>
+    </form>
+  </main>
+  <script src="/scripts/iconos.js"></script>
+  <script src="/scripts/sonido.js"></script>
+  <script src="/scripts/avisos.js"></script>
+  <script src="/scripts/api.js"></script>
+  <script src="/scripts/campos.js"></script>
+  <script src="/scripts/registro.js"></script>
+</body>
+</html>

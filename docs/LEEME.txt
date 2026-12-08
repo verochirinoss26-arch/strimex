@@ -1,0 +1,45 @@
+STRIMEX - Recomendador de películas y series
+
+Qué necesita
+  - Java 17 o más nuevo
+  - MySQL 8 (servicio MySQL84 encendido)
+
+Cómo se abre
+  1. Escribe tu usuario y tu contraseña de MySQL en backend/configuracion/conexion.properties
+  2. Doble clic en iniciar.bat
+  3. Se abre http://localhost:8120 (la primera vez crea sola la base strimex con datos de ejemplo)
+
+Cuenta para probar
+  usuario lucia2026   contraseña Rosa2026!
+  (todas las cuentas de ejemplo usan la misma contraseña)
+
+Carpetas
+  backend/src/strimex/
+    cuentas/        crear cuenta y entrar (solo usuario y contraseña), sesiones, cifrado
+    perfiles/       perfiles de cada cuenta, gustos, foto de perfil y foto de fondo
+    catalogo/       títulos, géneros y plataformas
+    actividad/      lo visto, estrellas, opiniones, favoritos y encuesta
+    recomendador/   el recomendador (colaborativo, contenido, árbol de decisión, factorización)
+    comun/          conexión a la base (MySQL en la PC, PostgreSQL en la nube), fotos en Cloudinary, JSON, errores y el servidor de archivos
+    Arranque.java   punto de partida
+  backend/lib/            conectores de MySQL y PostgreSQL para Java
+  backend/configuracion/  datos de conexión a MySQL
+  frontend/paginas/       páginas HTML
+  frontend/estilos/       diseño (Jardín de primavera: rosa, lila, menta, celeste, durazno; íconos de línea en scripts/iconos.js)
+  frontend/scripts/       JavaScript de cada página
+  frontend/portadas/      portadas de los títulos
+  frontend/subidas/       fotos que suben los perfiles
+  base_datos/             1-tablas.sql (tablas tb_...) y 2-datos.sql (datos de ejemplo)
+  base_datos/nube/        las mismas tablas y datos para PostgreSQL (Neon)
+  Dockerfile              arma Strimex para la nube (Render)
+
+Tablas
+  tb_cliente, tb_cuenta_perfil, tb_genero, tb_perfil_genero, tb_titulo, tb_titulo_genero,
+  tb_plataforma, tb_titulo_plataforma, tb_reproduccion, tb_puntaje, tb_opinion,
+  tb_favoritos, tb_encuesta, tb_resultado_prueba
+
+En la nube
+  Render arma Strimex con el Dockerfile. Variables que usa:
+    DATABASE_URL     dirección de la base PostgreSQL de Neon
+    CLOUDINARY_URL   cloudinary://clave:secreto@nombre (fotos de perfil)
+  La primera vez crea sola las tablas y los datos de ejemplo en Neon.

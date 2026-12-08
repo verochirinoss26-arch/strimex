@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Strimex</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23e75a9b'/><text x='50' y='74' font-size='68' font-family='Segoe Script,cursive' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="stylesheet" href="/estilos/estilos.css">
+</head>
+<body class="pagina-acceso">
+  <header class="menu"><div class="contenedor"><a class="logo-mini" href="ingresar.html">Strimex</a></div></header>
+  <main class="contenedor">
+    <form class="formulario panel acento aparece" id="formulario" novalidate>
+      <h1>Entrar</h1>
+      <p class="sub">Escribe tu usuario y tu contraseña.</p>
+      <div class="ejemplo-caja">Para probar: usuario <b>lucia2026</b> y contraseña <b>Rosa2026!</b></div>
+      <div class="campos">
+        <div class="campo ancho">
+          <label for="usuario">Usuario <span class="marca obligatorio">OBLIGATORIO</span></label>
+          <input class="entrada" id="usuario" name="usuario" required maxlength="20" data-solo="alfanum" placeholder="Ejemplo: lucia2026" autocomplete="username">
+          <div class="ayuda"><span>Letras y números.</span><span class="contador"></span></div>
+        </div>
+        <div class="campo ancho">
+          <label for="clave">Contraseña <span class="marca obligatorio">OBLIGATORIO</span></label>
+          <div class="clave-caja">
+            <input class="entrada" id="clave" name="clave" type="password" required maxlength="20" data-solo="clave" placeholder="Tu contraseña" autocomplete="current-password">
+            <button type="button" class="ver-clave" aria-label="Ver contraseña"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="ayuda"><span>La que elegiste al crear tu cuenta.</span><span class="contador"></span></div>
+        </div>
+      </div>
+      <div class="fila-intentos">
+        <div class="puntos-intentos" id="puntos" aria-label="Te quedan 3 intentos"><i></i><i></i><i></i></div>
+        <span class="chip-espera" id="chip-espera" hidden></span>
+      </div>
+      <div class="fila-botones">
+        <a class="btn btn-2" href="registro.html">Crear cuenta</a>
+        <button class="btn btn-1" type="submit" id="enviar">Entrar</button>
+      </div>
+    </form>
+  </main>
+  <script src="/scripts/iconos.js"></script>
+  <script src="/scripts/sonido.js"></script>
+  <script src="/scripts/avisos.js"></script>
+  <script src="/scripts/api.js"></script>
+  <script src="/scripts/campos.js"></script>
+  <script src="/scripts/ingresar.js"></script>
+</body>
+</html>
